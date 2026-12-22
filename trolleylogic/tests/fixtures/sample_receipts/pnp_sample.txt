@@ -1,0 +1,12 @@
+PICK N PAY FAMILY
+BELLVILLE
+********************************
+2026/02/18 09:15
+SPEKKO LG RICE 10KG        130,90
+JUNGLE OATS 1KG             42,50 *
+SMART SHOPPER SAVINGS      (5,00)
+--------------------------------
+TOTAL DUE                  168,40
+TOTAL SAVINGS                5,00
+CASH                       200,00
+CHANGE                      31,60
