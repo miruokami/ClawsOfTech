@@ -1,0 +1,9 @@
+# Core runtime dependencies (uncomment/pin as integrations are wired up)
+# requests>=2.32
+# beautifulsoup4>=4.12
+# pdfplumber>=0.11
+# pytesseract>=0.3.13
+# pillow>=10.4
+
+# Testing
+pytest>=8.0
