@@ -10,7 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from intelligence_engine.cheapest.cheapest_any_brand import find_cheapest_any_brand
+from intelligence_engine.cheapest.cheapest_any_brand import (
+    find_cheapest_any_brand,
+    format_cheapest_any_brand_reply,
+)
 
 
 def main() -> None:
@@ -20,7 +23,7 @@ def main() -> None:
     if result is None:
         print("No clean products matched '10kg rice' yet.")
     else:
-        print(f"Cheapest 10kg rice: {result.get('brand')} — R{result.get('price')} at {result.get('store')}.")
+        print(format_cheapest_any_brand_reply("10kg rice", result))
 
 
 if __name__ == "__main__":
