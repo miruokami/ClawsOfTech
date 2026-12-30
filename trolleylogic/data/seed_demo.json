@@ -1,0 +1,191 @@
+{
+  "products": [
+    {
+      "id": "p_spekko_10",
+      "brand": "Spekko",
+      "name": "Spekko Long Grain Rice 10kg",
+      "category": "rice",
+      "size": "10kg",
+      "source": "scraper",
+      "price": 119.0,
+      "store_prices": {
+        "Shoprite": {"price": 119.0, "source": "scraper"},
+        "Checkers": {"price": 135.0, "source": "scraper"},
+        "Pick n Pay": {"price": 129.0, "source": "scraper"}
+      },
+      "price_history": [
+        {"date": "2026-01-15", "store": "Shoprite", "price": 119.0, "source": "receipt"}
+      ]
+    },
+    {
+      "id": "p_allsome_10",
+      "brand": "Allsome",
+      "name": "Allsome Long Grain Rice 10kg",
+      "category": "rice",
+      "size": "10kg",
+      "source": "scraper",
+      "price": 131.0,
+      "store_prices": {
+        "Shoprite": {"price": 133.0, "source": "scraper"},
+        "Checkers": {"price": 136.0, "source": "scraper"},
+        "Pick n Pay": {"price": 131.0, "source": "scraper"}
+      },
+      "price_history": []
+    },
+    {
+      "id": "p_tastic_10",
+      "brand": "Tastic",
+      "name": "Tastic Long Grain Rice 10kg",
+      "category": "rice",
+      "size": "10kg",
+      "source": "scraper",
+      "price": 139.0,
+      "store_prices": {
+        "Shoprite": {"price": 145.0, "source": "scraper"},
+        "Checkers": {"price": 152.0, "promo_price": 139.0, "source": "scraper"},
+        "Pick n Pay": {"price": 149.0, "source": "scraper"}
+      },
+      "price_history": []
+    },
+    {
+      "id": "p_tastic_2",
+      "brand": "Tastic",
+      "name": "Tastic Long Grain Rice 2kg",
+      "category": "rice",
+      "size": "2kg",
+      "source": "scraper",
+      "price": 40.0,
+      "store_prices": {
+        "Shoprite": {"price": 42.0, "source": "scraper"},
+        "Checkers": {"price": 40.0, "source": "scraper"},
+        "Pick n Pay": {"price": 43.0, "source": "scraper"}
+      },
+      "price_history": []
+    },
+    {
+      "id": "p_clover_milk_2",
+      "brand": "Clover",
+      "name": "Clover Full Cream Milk 2L",
+      "category": "dairy",
+      "size": "2L",
+      "source": "scraper",
+      "price": 32.0,
+      "store_prices": {
+        "Shoprite": {"price": 38.0, "source": "scraper"},
+        "Checkers": {"price": 36.0, "promo_price": 32.0, "source": "scraper"},
+        "Pick n Pay": {"price": 35.0, "source": "scraper"}
+      },
+      "price_history": []
+    },
+    {
+      "id": "p_sunfoil_2",
+      "brand": "Sunfoil",
+      "name": "Sunfoil Sunflower Oil 2L",
+      "category": "oil",
+      "size": "2L",
+      "source": "scraper",
+      "price": 64.0,
+      "store_prices": {
+        "Shoprite": {"price": 75.0, "source": "scraper"},
+        "Checkers": {"price": 72.0, "source": "scraper"},
+        "Pick n Pay": {"price": 64.0, "source": "scraper"}
+      },
+      "price_history": []
+    },
+    {
+      "id": "p_albany_700",
+      "brand": "Albany",
+      "name": "Albany Superior White Bread 700g",
+      "category": "bakery",
+      "size": "700g",
+      "source": "scraper",
+      "price": 17.99,
+      "store_prices": {
+        "Shoprite": {"price": 17.99, "source": "scraper"},
+        "Checkers": {"price": 18.99, "source": "scraper"},
+        "Pick n Pay": {"price": 18.49, "source": "scraper"}
+      },
+      "price_history": []
+    },
+    {
+      "id": "p_jungle_1",
+      "brand": "Jungle",
+      "name": "Jungle Oats 1kg",
+      "category": "breakfast",
+      "size": "1kg",
+      "source": "scraper",
+      "price": 41.5,
+      "store_prices": {
+        "Shoprite": {"price": 43.0, "source": "scraper"},
+        "Checkers": {"price": 41.5, "source": "scraper"},
+        "Pick n Pay": {"price": 44.0, "source": "scraper"}
+      },
+      "price_history": []
+    }
+  ],
+  "combos": [
+    {
+      "name": "10kg rice + 2L oil combo",
+      "store": "Shoprite",
+      "price": 175.0,
+      "regular_total": 194.0
+    },
+    {
+      "name": "2 x Clover 2L milk + Albany bread combo",
+      "store": "Checkers",
+      "price": 74.0,
+      "regular_total": 83.0
+    }
+  ],
+  "receipt_history": [
+    {
+      "id": "rcpt_seed_jan",
+      "store": "Shoprite",
+      "date": "2026-01-15",
+      "gross_total": 171.98,
+      "net_total": 161.98,
+      "discounts": [{"line": "XTRA SAVINGS -10.00", "amount": 10.0}],
+      "discount_summary": {"total_saved": 10.0, "savings_pct": 5.81},
+      "items": [
+        {"product_id": "p_spekko_10", "raw_name": "SPEKKO LG RICE 10KG", "quantity": 1, "unit_price": 119.0, "price": 119.0},
+        {"product_id": "p_clover_milk_2", "raw_name": "CLOVER FC MILK 2L", "quantity": 1, "unit_price": 34.99, "price": 34.99},
+        {"product_id": "p_albany_700", "raw_name": "ALBANY WHT BREAD 700G", "quantity": 1, "unit_price": 17.99, "price": 17.99}
+      ]
+    }
+  ],
+  "shopping_lists": [
+    {
+      "id": "list_monthly",
+      "name": "Monthly Family Shop",
+      "status": "OPEN",
+      "items": [
+        {"product_id": "p_spekko_10", "name": "Spekko Long Grain Rice 10kg", "quantity": 1, "estimated_price": 119.0, "actual_price": null, "status": "pending"},
+        {"product_id": "p_clover_milk_2", "name": "Clover Full Cream Milk 2L", "quantity": 2, "estimated_price": 32.0, "actual_price": null, "status": "pending"},
+        {"product_id": "p_sunfoil_2", "name": "Sunfoil Sunflower Oil 2L", "quantity": 1, "estimated_price": 64.0, "actual_price": null, "status": "pending"}
+      ],
+      "totals": {"estimated_total": 247.0, "actual_total": null, "discount_total": 0.0, "savings": 0.0}
+    },
+    {
+      "id": "list_midweek",
+      "name": "Midweek Top-Up",
+      "status": "OPEN",
+      "items": [
+        {"product_id": "p_spekko_10", "name": "Spekko Long Grain Rice 10kg", "quantity": 1, "estimated_price": 119.0, "actual_price": null, "status": "pending"},
+        {"product_id": "p_albany_700", "name": "Albany Superior White Bread 700g", "quantity": 2, "estimated_price": 17.99, "actual_price": null, "status": "pending"}
+      ],
+      "totals": {"estimated_total": 154.98, "actual_total": null, "discount_total": 0.0, "savings": 0.0}
+    },
+    {
+      "id": "list_jan_closed",
+      "name": "January Trip (Archived)",
+      "status": "CLOSED",
+      "items": [
+        {"product_id": "p_spekko_10", "name": "Spekko Long Grain Rice 10kg", "quantity": 1, "estimated_price": 119.0, "actual_price": 119.0, "status": "purchased"},
+        {"product_id": "p_clover_milk_2", "name": "Clover Full Cream Milk 2L", "quantity": 1, "estimated_price": 34.99, "actual_price": 34.99, "status": "purchased"},
+        {"product_id": "p_albany_700", "name": "Albany Superior White Bread 700g", "quantity": 1, "estimated_price": 17.99, "actual_price": 17.99, "status": "purchased"}
+      ],
+      "discounts": [{"line": "XTRA SAVINGS -10.00", "amount": 10.0}],
+      "totals": {"estimated_total": 171.98, "actual_total": 161.98, "discount_total": 10.0, "savings": 10.0}
+    }
+  ]
+}
