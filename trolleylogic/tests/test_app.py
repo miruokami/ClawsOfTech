@@ -53,6 +53,7 @@ def test_static_pages_and_initial_state(live_url: str) -> None:
     status, html = _get(f"{live_url}/")
     assert status == 200
     assert b"TrolleyLogic" in html
+    assert b"ClawsOfTech" not in html
 
     status, state_bytes = _get(f"{live_url}/api/state")
     assert status == 200
