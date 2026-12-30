@@ -262,14 +262,17 @@ source .venv/bin/activate
 # 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Run scrapers and generate intelligence outputs
+# 3. Run the interactive local app (opens http://127.0.0.1:8000)
+python app.py
+
+# 4. Run scrapers and generate intelligence outputs
 python scripts/run_all_scrapers.py
 python scripts/generate_daily_deals.py
 python scripts/generate_cheapest_items.py
 python scripts/generate_combo_alerts.py
 
-# 4. Run tests
-pytest
+# 5. Run tests
+pytest -v
 ```
 
 > Detailed component documentation lives in `docs/` (`data_model.md`, `scrapers_overview.md`, `receipt_intelligence_overview.md`, `intelligence_engine_overview.md`, and `roadmap_phase_1.md`).

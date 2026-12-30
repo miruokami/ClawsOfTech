@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrolleyLogic — Grocery Price &amp; Receipt Intelligence</title>
+  <meta name="description" content="Interactive local workspace for TrolleyLogic: South African grocery price comparison, split-store basket optimisation, WhatsApp bot Flows 1–4, and AI receipt processing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TL</div>
+        <div>
+          <h1>TrolleyLogic</h1>
+          <p class="brand-sub">ClawsOfTech · Shop smarter. Spend less. Stress less.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="env-label" id="statusIndicator">Local demo · Live Python backend</span>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset demo</button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="TrolleyLogic workspace sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="whatsapp" id="tabBtnWhatsapp">
+        WhatsApp Bot
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="optimizer" id="tabBtnOptimizer">
+        Basket Optimiser
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="receipts" id="tabBtnReceipts">
+        Receipt AI
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="catalog" id="tabBtnCatalog">
+        Prices &amp; Lists
+      </button>
+    </nav>
+
+    <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <main>
+      <!-- TAB 1: WHATSAPP BOT -->
+      <section id="tab-whatsapp" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnWhatsapp">
+        <div class="split-layout">
+          <div class="card chat-card">
+            <div class="card-head">
+              <div>
+                <h2>WhatsApp Assistant (Flows 1–3)</h2>
+                <p class="muted">Ask for a product, a specific brand, or paste a shopping list.</p>
+              </div>
+              <button class="btn btn-subtle" id="clearChatBtn" type="button">Clear</button>
+            </div>
+
+            <div class="prompt-chips" aria-label="Quick prompts">
+              <button class="chip" type="button" data-prompt="10kg rice">10kg rice</button>
+              <button class="chip" type="button" data-prompt="Tastic 10kg rice">Tastic 10kg rice</button>
+              <button class="chip" type="button" data-prompt="Allsome 10kg rice&#10;Tastic 10kg rice">Switch-and-save list</button>
+              <button class="chip" type="button" data-prompt="2x Clover 2L milk, Sunfoil 2L oil">List with quantities</button>
+            </div>
+
+            <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+            <form class="chat-form" id="chatForm">
+              <textarea
+                id="chatInput"
+                rows="2"
+                placeholder="Type e.g. '10kg rice', 'Tastic 10kg rice', or paste a multi-line list..."
+                aria-label="WhatsApp message"
+              ></textarea>
+              <button class="btn btn-primary" type="submit" id="chatSendBtn">Send</button>
+            </form>
+          </div>
+
+          <aside class="card side-panel">
+            <h3>How routing works</h3>
+            <div class="flow-guide">
+              <div class="guide-item">
+                <span class="badge badge-forest">Flow 1</span>
+                <div>
+                  <strong>Cheapest any brand</strong>
+                  <p class="muted">Single generic query like <code>10kg rice</code> returns the lowest active price (promo-aware) and R/kg.</p>
+                </div>
+              </div>
+              <div class="guide-item">
+                <span class="badge badge-amber">Flow 2</span>
+                <div>
+                  <strong>Brand-specific lookup</strong>
+                  <p class="muted">Auto-detects known brands such as <code>Tastic 10kg rice</code> and checks every store.</p>
+                </div>
+              </div>
+              <div class="guide-item">
+                <span class="badge badge-slate">Flow 3</span>
+                <div>
+                  <strong>Switch-and-save list</strong>
+                  <p class="muted">Multi-line or comma-separated lists suggest cheaper brand swaps plus combo alerts.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-strip" id="waStats"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: BASKET & SPLIT-STORE OPTIMISER -->
+      <section id="tab-optimizer" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnOptimizer">
+        <div class="split-layout optimizer-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Build your basket</h2>
+                <p class="muted">Adjust quantities to compare Shoprite, Checkers, and Pick n Pay.</p>
+              </div>
+              <select id="maxStoresSelect" aria-label="Store limit">
+                <option value="all">Split across all stores</option>
+                <option value="2">Max 2 stores</option>
+                <option value="1">Single store only</option>
+              </select>
+            </div>
+
+            <div class="add-row">
+              <select id="addProductSelect" aria-label="Choose a product to add"></select>
+              <button class="btn btn-primary" type="button" id="addToBasketBtn">Add item</button>
+            </div>
+
+            <div id="basketItems" class="basket-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Store comparison &amp; split plan</h2>
+                <p class="muted">Live calculation using active shelf and promo prices.</p>
+              </div>
+            </div>
+
+            <div id="optimizerHero" class="optimizer-hero"></div>
+            <div id="storeComparisonGrid" class="store-grid"></div>
+            <h3 class="section-subhead">Recommended sublists</h3>
+            <div id="sublistsContainer" class="sublists-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: RECEIPT AI -->
+      <section id="tab-receipts" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnReceipts">
+        <div class="split-layout">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Process a till slip (Flow 4)</h2>
+                <p class="muted">Pick a sample South African receipt, edit text, or upload a <code>.txt</code> OCR file.</p>
+              </div>
+            </div>
+
+            <div class="sample-row" id="sampleReceiptsRow"></div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="attachListSelect">Attach to shopping list</label>
+                <select id="attachListSelect"></select>
+              </div>
+              <div class="field">
+                <label for="receiptFileInput">Upload .txt receipt</label>
+                <input id="receiptFileInput" type="file" accept=".txt,text/plain" />
+              </div>
+            </div>
+
+            <label class="sr-only" for="receiptTextInput">Receipt text</label>
+            <textarea id="receiptTextInput" class="receipt-textarea" rows="13" spellcheck="false"></textarea>
+
+            <div class="action-bar">
+              <span class="muted small">Verified receipts override scraped prices and never touch <strong>CLOSED</strong> lists.</span>
+              <button class="btn btn-primary" type="button" id="processReceiptBtn">Process &amp; apply receipt</button>
+            </div>
+          </div>
+
+          <div class="card" id="receiptResultsCard">
+            <div class="card-head">
+              <div>
+                <h2>Intelligence &amp; Update Audit</h2>
+                <p class="muted">Parsed items, total reconciliation, personal inflation, and list update rules.</p>
+              </div>
+            </div>
+            <div id="receiptResults" class="receipt-results">
+              <div class="empty-state">
+                <p><strong>No receipt processed yet.</strong></p>
+                <p class="muted">Select <em>Pick n Pay (Feb 2026)</em> and click <strong>Process &amp; apply receipt</strong> to watch Spekko rice jump +10% while the archived January list stays locked.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PRICES & LISTS -->
+      <section id="tab-catalog" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnCatalog">
+        <div class="card section-gap">
+          <div class="card-head">
+            <div>
+              <h2>Shopping lists (Flows 10 &amp; 11)</h2>
+              <p class="muted"><strong>OPEN</strong> lists update when receipts arrive. <strong>CLOSED</strong> lists stay permanently locked; duplicating always loads latest prices.</p>
+            </div>
+          </div>
+          <div id="listsGrid" class="lists-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Live product catalogue</h2>
+              <p class="muted">Compare active prices, unit rates, and whether each price came from <code>scraper</code> or a verified <code>receipt</code>.</p>
+            </div>
+            <div class="catalog-metrics" id="catalogMetrics"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Size</th>
+                  <th class="num">Shoprite</th>
+                  <th class="num">Checkers</th>
+                  <th class="num">Pick n Pay</th>
+                  <th class="num">Unit rate</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="catalogueBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
